@@ -1,0 +1,33 @@
+name: Verify runtime
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.lock
+      - run: pip install --no-deps -e .
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m mypy src/workflow_agent
+      - run: python -m pytest -q --junitxml=reports/ci-tests.xml
+      - run: python scripts/run_demo.py --out reports/ci-demo.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-evidence
+          path: reports/ci-*
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t local-workflow-agent .
+      - run: docker run --rm local-workflow-agent

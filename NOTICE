@@ -1,0 +1,15 @@
+Local Workflow Agent
+Copyright 2026 Volodymyr
+
+The agent runtime, business fixture, synthetic dataset generator and console are
+original work in this repository, distributed under Apache License 2.0.
+
+Optional model components are separate works:
+- Qwen2.5 models: Qwen Team / Alibaba Cloud, Apache License 2.0.
+  https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+  https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+- The extraction adapter is trained from Qwen2.5-0.5B-Instruct; its model card
+  records the exact base revision, data provenance and training conditions.
+
+LangGraph, Playwright, FastAPI, MLX and other dependencies retain their respective
+licenses. Model weights are not included in the container or runtime package.

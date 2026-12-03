@@ -1,0 +1,13 @@
+.git
+.venv
+.runtime
+models
+training
+reports
+docs/images
+docs/media
+artifacts
+__pycache__
+.pytest_cache
+.mypy_cache
+*.egg-info

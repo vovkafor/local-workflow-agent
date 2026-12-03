@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Workflow Agent · Northstar Studio</title>
+  <meta name="description" content="Local website operations with reviewable plans, approved changes and durable recovery.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Local Workflow Agent home"><span class="brand-mark">✳</span><span>Northstar<small>AGENT STUDIO</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <a class="nav-item active" href="/"><span>◈</span> Workflow runs</a>
+    <a class="nav-item" href="/site" target="_blank" rel="noopener"><span>▦</span> Business website</a>
+    <div class="history-heading">RECENT RUNS <button id="refresh" class="icon-button" aria-label="Refresh runs">↻</button></div>
+    <div id="history" class="history"><p class="sidebar-empty">Your runs will appear here.</p></div>
+    <div class="sidebar-footer"><span class="local-indicator"></span><div>Local workspace<small>Models & data on your machine</small></div></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div>Workspace <span>/</span> Workflow runs</div><span class="tag outline">Local Workflow Agent · v0.1</span></header>
+    <div class="main-content">
+      <div class="page-heading"><div><span class="eyebrow">WEBSITE OPERATIONS</span><h1>Work you can follow.</h1><p>Give the agent a task. Review its plan. Stay in control of every change.</p></div><a class="text-link" href="/site" target="_blank" rel="noopener">Open business website</a></div>
+      <section class="task-card" aria-labelledby="task-heading">
+        <div class="section-heading"><h2 id="task-heading">What needs doing?</h2><span class="muted">Two workflows, one execution engine</span></div>
+        <label class="sr-only" for="task">Task for the agent</label>
+        <textarea id="task" rows="2">Review all service requests. Check the service type and postcode, then prepare status updates and response drafts for my approval.</textarea>
+        <div class="task-controls"><div class="examples"><button id="example-requests" class="chip selected">Service requests</button><button id="example-catalog" class="chip">Catalog cleanup</button></div><div class="run-controls"><label class="mode-label" for="mode">Inference</label><select id="mode"><option value="fixture">Deterministic fixture</option><option value="local">Local models</option></select><button id="create" class="primary">Create plan</button></div></div>
+        <div id="mode-note" class="mode-note">Fixture mode tests orchestration with deterministic responses. It does not run an LLM.</div>
+      </section>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <section class="run-section" aria-label="Current workflow">
+        <div class="run-heading"><div><h2 id="run-title">Your execution workspace</h2><p id="run-subtitle" class="muted">The plan and proposed changes will appear here.</p></div><span id="stage" class="tag">Ready for a task</span></div>
+        <div class="metrics"><div><span>Steps completed</span><strong id="metric-steps">—</strong></div><div><span>Records verified</span><strong id="metric-records">—</strong></div><div><span>Model calls</span><strong id="metric-calls">—</strong></div><div><span>Reconciled writes</span><strong id="metric-recovery">—</strong></div></div>
+        <div class="tabs" role="tablist" aria-label="Run views"><button role="tab" aria-selected="true" data-tab="plan">Execution plan</button><button role="tab" aria-selected="false" data-tab="changes">Proposed changes <span id="change-count">0</span></button><button role="tab" aria-selected="false" data-tab="trace">Activity & models</button><button role="tab" aria-selected="false" data-tab="results">Verified results</button></div>
+        <div class="run-grid"><div id="canvas" class="canvas"></div><aside id="inspector" class="inspector"></aside></div>
+      </section>
+      <footer class="workspace-footer"><span>Northstar is a fictional business. All records are synthetic.</span><button id="export" class="text-link" disabled>Export run evidence</button></footer>
+    </div>
+  </main>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

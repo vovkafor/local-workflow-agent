@@ -1,0 +1,22 @@
+model: models/extractor
+train: true
+fine_tune_type: lora
+data: training/data
+seed: 20261202
+num_layers: 8
+batch_size: 2
+iters: 120
+val_batches: 4
+learning_rate: 0.0001
+steps_per_report: 10
+steps_per_eval: 40
+save_every: 120
+adapter_path: training/adapters/extractor
+max_seq_length: 384
+mask_prompt: true
+grad_checkpoint: true
+lora_parameters:
+  keys: [self_attn.q_proj, self_attn.v_proj]
+  rank: 8
+  scale: 16.0
+  dropout: 0.0
