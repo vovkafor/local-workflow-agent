@@ -6,6 +6,10 @@
 
 [**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=local-workflow-agent&lang=en) · [Video walkthrough](docs/media/recovery.webm) · [Run locally](#run-locally)
 
+## Why I built it
+
+I was interested in the point where an agent stops suggesting actions and starts changing records. A useful operator needs to see the exact edits first and know what happened if the worker stops halfway through. I built a local workflow with two approvals, versioned writes and receipts so I could demonstrate both points.
+
 | **4 verified** | **1 reconciled** | **2 approvals** |
 | --- | --- | --- |
 | Records in recovery demo | Interrupted write | Plan and exact changes |
@@ -13,6 +17,10 @@
 [![Annotated recovery sequence from the approved plan to the verified write](docs/images/recovery.svg)](https://vovkafor.github.io/routine-studio/showcase/?project=local-workflow-agent&lang=en)
 
 [Measurement evidence](reports/memory.svg)
+
+## Results at a glance
+
+![Ollama model memory](docs/portfolio-evidence.en.svg)
 
 ## What to look for
 
